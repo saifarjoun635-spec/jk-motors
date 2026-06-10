@@ -1,0 +1,155 @@
+{
+  "theme_and_archetype": {
+    "domain": "Premium Car Dealership / Export-Import",
+    "theme": "DARK",
+    "archetype": "5 (Luxury)",
+    "vibe": "Cinematic, moody, expensive, trustworthy, and transparent.",
+    "rationale": "High-net-worth individuals purchasing premium vehicles cross-continent require a platform that exudes authority, elite status, and security. The Black and Gold aesthetic perfectly matches the brand's physical business card."
+  },
+  "typography": {
+    "fonts": {
+      "headings": {
+        "family": "Cormorant Garamond",
+        "tailwind_class": "font-serif",
+        "usage": "H1, H2, large impact typography, and numbers. Gives the Pagani/Bugatti elite feel.",
+        "install_command": "Import from Google Fonts: @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&display=swap');"
+      },
+      "body": {
+        "family": "Manrope",
+        "tailwind_class": "font-sans",
+        "usage": "Body text, UI elements, buttons, and technical specifications. Clean, modern, highly legible.",
+        "install_command": "Import from Google Fonts: @import url('https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700&display=swap');"
+      }
+    },
+    "hierarchy": {
+      "h1": "text-5xl sm:text-6xl+ tracking-tighter leading-none font-medium",
+      "h2": "text-3xl sm:text-4xl+ tracking-tight leading-tight",
+      "h3": "text-xl sm:text-2xl tracking-normal",
+      "overlines": "text-xs tracking-[0.2em] uppercase font-bold text-brand-gold",
+      "body": "text-base sm:text-lg leading-relaxed text-neutral-300"
+    }
+  },
+  "colors": {
+    "backgrounds": {
+      "base": "#050505",
+      "surface_1": "#111111",
+      "surface_2": "#1A1A1A"
+    },
+    "brand": {
+      "primary": "#D4AF37",
+      "primary_hover": "#F3E5AB",
+      "accent_metallic": "#AA8822"
+    },
+    "text": {
+      "primary": "#FFFFFF",
+      "secondary": "#A1A1AA",
+      "disabled": "#52525B",
+      "inverse": "#000000"
+    },
+    "utility": {
+      "whatsapp": "#25D366",
+      "whatsapp_hover": "#128C7E",
+      "border_subtle": "rgba(255, 255, 255, 0.1)",
+      "border_focus": "#D4AF37"
+    },
+    "tailwind_config_extension": {
+      "colors": {
+        "brand": {
+          "gold": "#D4AF37",
+          "gold-light": "#F3E5AB",
+          "gold-dark": "#AA8822"
+        },
+        "surface": {
+          "900": "#050505",
+          "800": "#111111",
+          "700": "#1A1A1A"
+        }
+      }
+    }
+  },
+  "layout_and_spacing": {
+    "spacing_scale": "Use generous spacing. Minimum section padding should be py-24 or py-32. Container padding should be px-6 md:px-12.",
+    "grids": {
+      "catalogue": "grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8",
+      "bento_services": "Tetris grid. Base: grid-cols-1 md:grid-cols-8 lg:grid-cols-12 gap-8. Mix col-span-4, col-span-8, and row-span-2 for asymmetrical visual tension."
+    },
+    "alignment": "Mobile-first responsive. Headings center-aligned ONLY in hero and section titles. Left-align dense content like vehicle specs and descriptions."
+  },
+  "surface_strategies": {
+    "glassmorphism": "Use 'Dark Crystal' strategy for the sticky navbar and modals. bg-black/60 backdrop-blur-xl border-b border-white/10.",
+    "cards": "For vehicles and services: Solid background (bg-surface-800), 1px subtle border (border-white/5). Hover state: border-brand-gold/50, -translate-y-1, shadow-[0_8px_30px_rgba(212,175,55,0.1)]. No heavy gradients.",
+    "images": "Hero images MUST have an overlay (bg-black/50 or bg-gradient-to-r from-black/80 via-black/40 to-transparent) to ensure text contrast."
+  },
+  "motion_and_interactions": {
+    "scrolling": "Install and use `@studio-freight/lenis` for smooth momentum scrolling. It is mandatory for the luxury feel.",
+    "animations": "Use `framer-motion`. Staggered fade-ins (opacity 0 to 1, y: 20 to 0) for lists and grids. Extremely slow scale effect (scale 1.05 to 1) on hero images on load.",
+    "hover_states": "Buttons must shift colors smoothly. Image containers should have `overflow-hidden` with inner images scaling up slightly (`scale-105`) on hover.",
+    "accessibility": "Respect `prefers-reduced-motion`. Ensure all hover states have focus equivalents."
+  },
+  "components": {
+    "buttons": {
+      "primary": "bg-brand-gold text-black font-semibold rounded-none px-8 py-4 hover:bg-brand-gold-light transition-colors",
+      "secondary": "bg-transparent text-white border border-white/20 rounded-none px-8 py-4 hover:border-brand-gold hover:text-brand-gold transition-colors",
+      "whatsapp": "fixed bottom-6 right-6 bg-[#25D366] text-white p-4 rounded-full shadow-lg hover:scale-110 transition-transform z-50 flex items-center justify-center"
+    },
+    "forms": {
+      "inputs": "bg-transparent border-b border-white/20 rounded-none px-0 py-3 text-white focus:border-brand-gold focus:ring-0 focus:outline-none w-full transition-colors",
+      "labels": "text-sm text-neutral-400 mb-1 block"
+    },
+    "navigation": {
+      "header": "Fixed top-0 w-full z-50 Dark Crystal glass. Logo left, Links center, Language Switcher (FR/EN) + Contact CTA right. Hamburger for mobile.",
+      "footer": "Deep black background (bg-surface-900). Massive brand watermark text. Clean columns for links. High contrast shift."
+    }
+  },
+  "testing": {
+    "attributes": "All interactive elements, links, and forms MUST include a `data-testid` attribute (e.g., `data-testid=\"nav-contact-button\"`, `data-testid=\"vehicle-card-details\"`)."
+  },
+  "functionality_notes": {
+    "quote_request": "No backend persistence. The contact/quote form must open a `mailto:` link with pre-filled body text including the vehicle details, or redirect to the WhatsApp link with pre-filled text.",
+    "whatsapp_link": "Use https://wa.me/243820857757?text=Bonjour%20JK%20Motors... for the WhatsApp CTA.",
+    "email_link": "mailto:jongonga57@gmail.com",
+    "bilingual": "Implement a simple state or context-based dictionary for FR/EN content switching. Default to FR."
+  },
+  "media": {
+    "icons": {
+      "library": "lucide-react (already installed) or @phosphor-icons/react for luxury duotone weight. If using phosphor: yarn add @phosphor-icons/react"
+    },
+    "image_urls": {
+      "hero_main": {
+        "url": "https://images.unsplash.com/photo-1617814076231-2c58846db944?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA3MDB8MHwxfHNlYXJjaHwzfHxibGFjayUyMG1lcmNlZGVzJTIwYW1nfGVufDB8fHx8MTc4MTEzMzE1MHww&ixlib=rb-4.1.0&q=85",
+        "description": "Cinematic black Mercedes AMG on road, perfect for landing page background",
+        "usage": "Home page hero section background with dark gradient overlay"
+      },
+      "about_logistics": {
+        "url": "https://images.pexels.com/photos/28185415/pexels-photo-28185415.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+        "description": "Cargo ships illuminated at night in a bustling harbor",
+        "usage": "About section background illustrating the Canada-Africa import/export bridge"
+      },
+      "catalogue_vehicle_1": {
+        "url": "https://images.unsplash.com/photo-1653227203074-ea5ac3ed9476?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjAzMjV8MHwxfHNlYXJjaHwyfHxibGFjayUyMGx1eHVyeSUyMHN1diUyMGRhcmt8ZW58MHx8fHwxNzgxMTMzMTUwfDA&ixlib=rb-4.1.0&q=85",
+        "description": "Black luxury BMW SUV",
+        "usage": "Catalogue grid item / sample vehicle"
+      },
+      "catalogue_vehicle_2": {
+        "url": "https://images.unsplash.com/photo-1617814076367-b759c7d7e738?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA3MDB8MHwxfHNlYXJjaHwxfHxibGFjayUyMG1lcmNlZGVzJTIwYW1nfGVufDB8fHx8MTc4MTEzMzE1MHww&ixlib=rb-4.1.0&q=85",
+        "description": "Black Porsche 911",
+        "usage": "Catalogue grid item / sample vehicle"
+      },
+      "catalogue_vehicle_3": {
+        "url": "https://images.unsplash.com/photo-1610475426033-e6411e62b767?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjAzMjV8MHwxfHNlYXJjaHwxfHxibGFjayUyMGx1eHVyeSUyMHN1diUyMGRhcmt8ZW58MHx8fHwxNzgxMTMzMTUwfDA&ixlib=rb-4.1.0&q=85",
+        "description": "Black BMW M3 Coupe",
+        "usage": "Catalogue grid item / sample vehicle"
+      },
+      "blog_cover_1": {
+        "url": "https://images.pexels.com/photos/19592871/pexels-photo-19592871.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+        "description": "Close-up shot of a modern Audi car interior steering wheel",
+        "usage": "Blog post cover image (e.g., for tips on choosing luxury vehicles)"
+      },
+      "blog_cover_2": {
+        "url": "https://images.unsplash.com/photo-1618866157430-b4d2e6a8800b?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA6MDV8MHwxfHNlYXJjaHwxfHxsdXh1cnklMjBjYXIlMjBpbnRlcmlvciUyMGRhcmt8ZW58MHx8fHwxNzgxMTMzMTUwfDA&ixlib=rb-4.1.0&q=85",
+        "description": "Black and silver mercedes benz steering wheel",
+        "usage": "Blog post cover image / service page image for 'Service automobile'"
+      }
+    }
+  }
+}
