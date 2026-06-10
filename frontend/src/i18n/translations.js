@@ -53,6 +53,25 @@ export const translations = {
         title: "Véhicules à l'affiche",
         sub: "Une sélection mise à jour régulièrement. Demandez un devis ou planifiez une visite.",
       },
+      transport: {
+        eyebrow: "Logistique transcontinentale",
+        title: "Du Canada à votre porte",
+        sub: "Conteneurs maritimes, suivi temps réel, dédouanement géré. Une chaîne logistique pensée pour la route entre le Saint-Laurent et les ports africains.",
+        steps: [
+          { n: "01", t: "Sourcing", d: "Sélection et achat du véhicule au Canada (encans, particuliers, partenaires)." },
+          { n: "02", t: "Inspection", d: "Contrôle mécanique 80 points + rapport CarFax fourni." },
+          { n: "03", t: "Mise en conteneur", d: "Conteneur 20 ou 40 pieds, calage et arrimage professionnels." },
+          { n: "04", t: "Fret maritime", d: "Départ du port de Montréal. Assurance fret incluse, suivi GPS." },
+          { n: "05", t: "Douane & livraison", d: "Dédouanement à l'arrivée, livraison sur Pointe-Noire, Douala, Matadi, Kinshasa." },
+        ],
+        stats: [
+          { v: "30–45", l: "jours en mer" },
+          { v: "20·40", l: "pieds disponibles" },
+          { v: "6+", l: "ports africains" },
+          { v: "100%", l: "fret assuré" },
+        ],
+        cta: "Demander un devis transport",
+      },
       bridge: {
         eyebrow: "Canada — Afrique",
         title: "Un pont automobile entre deux continents",
@@ -199,6 +218,25 @@ export const translations = {
         eyebrow: "Current selection",
         title: "Featured vehicles",
         sub: "A regularly updated selection. Request a quote or schedule a viewing.",
+      },
+      transport: {
+        eyebrow: "Transcontinental logistics",
+        title: "From Canada to your door",
+        sub: "Sea containers, real-time tracking, managed customs. A logistics chain designed for the route between the St. Lawrence and African ports.",
+        steps: [
+          { n: "01", t: "Sourcing", d: "Vehicle selection and purchase in Canada (auctions, private sellers, partners)." },
+          { n: "02", t: "Inspection", d: "80-point mechanical check + CarFax report provided." },
+          { n: "03", t: "Container loading", d: "20 or 40-foot container, professional bracing and lashing." },
+          { n: "04", t: "Sea freight", d: "Departure from port of Montréal. Freight insurance included, GPS tracking." },
+          { n: "05", t: "Customs & delivery", d: "Customs clearance on arrival, delivery to Pointe-Noire, Douala, Matadi, Kinshasa." },
+        ],
+        stats: [
+          { v: "30–45", l: "days at sea" },
+          { v: "20·40", l: "ft available" },
+          { v: "6+", l: "African ports" },
+          { v: "100%", l: "freight insured" },
+        ],
+        cta: "Request a transport quote",
       },
       bridge: {
         eyebrow: "Canada — Africa",

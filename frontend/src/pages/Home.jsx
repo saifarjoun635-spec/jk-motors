@@ -15,8 +15,6 @@ import {
   MapPin,
 } from "lucide-react";
 import { useI18n } from "@/i18n/I18nProvider";
-import { vehicles } from "@/data/vehicles";
-import { VehicleCard } from "@/components/VehicleCard";
 import { SectionHeader } from "@/components/SectionHeader";
 import { CONTACT } from "@/i18n/translations";
 
@@ -233,27 +231,116 @@ export default function Home() {
         </div>
       </section>
 
-      {/* FEATURED VEHICLES */}
-      <section className="py-28 bg-black border-t border-white/5">
-        <div className="mx-auto max-w-[1400px] px-6 md:px-10">
+      {/* TRANSPORT / LOGISTICS */}
+      <section className="py-28 bg-black border-t border-white/5 relative overflow-hidden" data-testid="home-transport-section">
+        <div className="absolute -top-40 -left-40 w-[600px] h-[600px] rounded-full bg-brand-gold/[0.04] blur-3xl pointer-events-none" />
+        <div className="mx-auto max-w-[1400px] px-6 md:px-10 relative">
           <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-8 mb-14">
             <SectionHeader
-              eyebrow={t.home.featured.eyebrow}
-              title={t.home.featured.title}
-              sub={t.home.featured.sub}
+              eyebrow={t.home.transport.eyebrow}
+              title={t.home.transport.title}
+              sub={t.home.transport.sub}
             />
             <Link
-              to="/catalogue"
-              data-testid="featured-view-all"
+              to="/contact"
+              data-testid="transport-cta-quote"
               className="hidden md:inline-flex items-center gap-3 text-xs tracking-[0.25em] uppercase text-brand-gold hover:gap-4 transition-all"
             >
-              {t.common.viewAll}
+              {t.home.transport.cta}
               <ArrowRight className="w-4 h-4" />
             </Link>
           </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {vehicles.slice(0, 6).map((v, i) => (
-              <VehicleCard key={v.id} vehicle={v} index={i} />
+
+          {/* Hero strip image */}
+          <motion.div
+            initial={{ opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "-80px" }}
+            transition={{ duration: 0.8 }}
+            className="relative aspect-[21/9] overflow-hidden border border-white/5 bg-surface-800"
+          >
+            <img
+              src="https://images.pexels.com/photos/2226458/pexels-photo-2226458.jpeg?auto=compress&cs=tinysrgb&w=2000"
+              alt=""
+              className="w-full h-full object-cover"
+              loading="lazy"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent" />
+            <div className="absolute inset-0 bg-gradient-to-r from-black/70 via-black/10 to-transparent" />
+
+            <div className="absolute bottom-0 left-0 right-0 p-8 md:p-12 grid grid-cols-2 md:grid-cols-4 gap-px bg-white/5 mx-6 md:mx-12 mb-6 md:mb-10 max-w-3xl border border-white/10">
+              {t.home.transport.stats.map((s) => (
+                <div key={s.l} className="bg-black/70 backdrop-blur-md px-5 py-5">
+                  <p className="font-serif text-3xl text-brand-gold leading-none">{s.v}</p>
+                  <p className="text-[10px] tracking-[0.25em] uppercase text-neutral-300 mt-2">{s.l}</p>
+                </div>
+              ))}
+            </div>
+          </motion.div>
+
+          {/* Steps timeline */}
+          <div className="mt-16 grid grid-cols-1 md:grid-cols-5 gap-px bg-white/5 border border-white/5">
+            {t.home.transport.steps.map((step, i) => (
+              <motion.div
+                key={step.n}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: "-60px" }}
+                transition={{ duration: 0.5, delay: i * 0.08 }}
+                className="bg-surface-900 p-7 group hover:bg-surface-800 transition-colors relative"
+                data-testid={`transport-step-${step.n}`}
+              >
+                <p className="font-serif text-5xl text-brand-gold/30 leading-none mb-4 group-hover:text-brand-gold/60 transition-colors">
+                  {step.n}
+                </p>
+                <h4 className="font-serif text-xl mb-2 leading-tight">{step.t}</h4>
+                <p className="text-neutral-400 text-sm leading-relaxed">{step.d}</p>
+                {i < t.home.transport.steps.length - 1 && (
+                  <div className="hidden md:block absolute top-9 -right-4 w-8 h-px bg-brand-gold/30" />
+                )}
+              </motion.div>
+            ))}
+          </div>
+
+          {/* Gallery */}
+          <div className="mt-10 grid grid-cols-1 md:grid-cols-3 gap-3">
+            {[
+              {
+                src: "https://images.pexels.com/photos/93398/pexels-photo-93398.jpeg?auto=compress&cs=tinysrgb&w=1400",
+                label: lang === "fr" ? "Acheminement Canada" : "Canadian transport",
+              },
+              {
+                src: "https://images.pexels.com/photos/1427107/pexels-photo-1427107.jpeg?auto=compress&cs=tinysrgb&w=1400",
+                label: lang === "fr" ? "Mise en conteneur" : "Container loading",
+              },
+              {
+                src: "https://images.pexels.com/photos/3057960/pexels-photo-3057960.jpeg?auto=compress&cs=tinysrgb&w=1400",
+                label: lang === "fr" ? "Fret transatlantique" : "Transatlantic freight",
+              },
+            ].map((g, i) => (
+              <motion.figure
+                key={g.label}
+                initial={{ opacity: 0, y: 18 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: "-60px" }}
+                transition={{ duration: 0.55, delay: i * 0.1 }}
+                className="relative aspect-[4/3] overflow-hidden border border-white/5 group bg-surface-800"
+                data-testid={`transport-gallery-${i}`}
+              >
+                <img
+                  src={g.src}
+                  alt=""
+                  loading="lazy"
+                  className="w-full h-full object-cover grayscale-[20%] transition-transform duration-[1400ms] group-hover:scale-110 group-hover:grayscale-0"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black via-black/30 to-transparent" />
+                <figcaption className="absolute bottom-0 left-0 right-0 p-5">
+                  <div className="flex items-center gap-2 text-[10px] tracking-[0.3em] uppercase">
+                    <Ship className="w-3.5 h-3.5 text-brand-gold" />
+                    <span className="text-brand-gold">{g.label}</span>
+                  </div>
+                </figcaption>
+              </motion.figure>
             ))}
           </div>
         </div>
