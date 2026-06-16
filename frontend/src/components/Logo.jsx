@@ -1,13 +1,18 @@
 import { Link } from "react-router-dom";
 
-export const Logo = ({ className = "" }) => {
+export const Logo = ({ className = "", variant = "default" }) => {
   return (
-    <Link to="/" data-testid="brand-logo" aria-label="JK Motors home" className={`flex items-baseline gap-2 group ${className}`}>
-      <span className="font-serif text-3xl sm:text-4xl font-medium tracking-tight leading-none">
-        <span className="text-gold-gradient">JK</span>
-        <span className="text-white"> Motors</span>
-      </span>
-      <span className="hidden sm:inline text-[10px] tracking-[0.32em] uppercase text-brand-gold/70 font-sans">— La route commence ici</span>
+    <Link
+      to="/"
+      data-testid="brand-logo"
+      aria-label="JK Motors home"
+      className={`flex items-center gap-3 group ${className}`}
+    >
+      <img
+        src="/jk-motors-logo.png"
+        alt="JK Motors — La route commence ici"
+        className={`block w-auto ${variant === "large" ? "h-32 sm:h-40" : "h-20 sm:h-24"} transition-transform duration-500 group-hover:scale-[1.03]`}
+      />
     </Link>
   );
 };

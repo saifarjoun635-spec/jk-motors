@@ -40,7 +40,7 @@ export const Navbar = () => {
       }`}
       data-testid="site-navbar"
     >
-      <div className="mx-auto max-w-[1400px] px-6 md:px-10 h-20 flex items-center justify-between">
+      <div className="mx-auto max-w-[1400px] px-6 md:px-10 h-28 flex items-center justify-between">
         <Logo />
 
         <nav className="hidden lg:flex items-center gap-1" aria-label="Primary">

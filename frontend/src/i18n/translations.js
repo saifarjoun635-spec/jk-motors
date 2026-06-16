@@ -33,7 +33,7 @@ export const translations = {
     home: {
       eyebrow: "Concessionnaire Premium",
       heroTitle1: "La route",
-      heroTitle2: "commence ici",
+      heroTitle2: "commence ici.",
       heroSub: "Achat, vente, importation et exportation de véhicules d'exception entre le Canada et l'Afrique. Confiance · Transparence · Qualité.",
       heroCta1: "Voir le catalogue",
       heroCta2: "Demander un devis",
@@ -199,7 +199,7 @@ export const translations = {
     home: {
       eyebrow: "Premium Dealership",
       heroTitle1: "The road",
-      heroTitle2: "starts here",
+      heroTitle2: "starts here.",
       heroSub: "Buy, sell, import and export exceptional vehicles between Canada and Africa. Trust · Transparency · Quality.",
       heroCta1: "Browse inventory",
       heroCta2: "Request a quote",
@@ -336,7 +336,7 @@ export const translations = {
 export const CONTACT = {
   founder: "Jonathan Ngonga",
   role: "Président & Fondateur",
-  phoneCanada: "514-570-3822",
+  phoneCanada: "+1 514-570-3822",
   phoneCanadaTel: "+15145703822",
   whatsappAfrique: "+243 820 857 757",
   whatsappAfriqueNum: "243820857757",

@@ -18,9 +18,7 @@ export const Footer = () => {
 
       <div className="relative mx-auto max-w-[1400px] px-6 md:px-10 grid grid-cols-1 md:grid-cols-12 gap-12">
         <div className="md:col-span-5">
-          <div className="font-serif text-3xl mb-3">
-            <span className="text-gold-gradient">JK</span> Motors
-          </div>
+          <img src="/jk-motors-logo.png" alt="JK Motors" className="h-32 w-auto mb-6 -ml-2" />
           <p className="text-neutral-400 max-w-md leading-relaxed mb-6 text-sm">
             {t.footer.tagline}
           </p>

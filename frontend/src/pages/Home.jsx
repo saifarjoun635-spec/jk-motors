@@ -93,8 +93,8 @@ export default function Home() {
             transition={{ duration: 0.9, delay: 0.4 }}
             className="font-serif tracking-tighter text-6xl sm:text-7xl lg:text-8xl xl:text-[9rem] leading-[0.95] font-medium max-w-5xl"
           >
-            {t.home.heroTitle1}{" "}
-            <span className="italic text-shine">{t.home.heroTitle2}</span>
+            <span className="block">{t.home.heroTitle1}</span>
+            <span className="block text-shine italic">{t.home.heroTitle2}</span>
           </motion.h1>
           <motion.p
             initial={{ opacity: 0, y: 16 }}
