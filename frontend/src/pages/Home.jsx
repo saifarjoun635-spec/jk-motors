@@ -13,6 +13,18 @@ import {
   Quote,
   Star,
   MapPin,
+  Droplet,
+  CircleDot,
+  Disc,
+  Gauge,
+  BatteryCharging,
+  Snowflake,
+  Thermometer,
+  Settings2,
+  Truck,
+  House,
+  CheckCircle2,
+  CalendarCheck,
 } from "lucide-react";
 import { useI18n } from "@/i18n/I18nProvider";
 import { SectionHeader } from "@/components/SectionHeader";
@@ -22,6 +34,27 @@ const HERO_IMAGE =
   "https://images.unsplash.com/photo-1617814076231-2c58846db944?crop=entropy&cs=srgb&fm=jpg&q=85&w=2400";
 const BRIDGE_IMAGE =
   "https://images.pexels.com/photos/28185415/pexels-photo-28185415.jpeg?auto=compress&cs=tinysrgb&w=1800";
+
+// Photo de présentation (sans visage) : peut être remplacée par une photo professionnelle de JK Motors
+// (déposer le fichier dans /public, ex. "/jk-motors-equipe.jpg", puis mettre ce chemin ici).
+const INTRO_IMAGE =
+  "https://images.pexels.com/photos/34337558/pexels-photo-34337558.jpeg?auto=compress&cs=tinysrgb&w=1800";
+const MECHANIC_IMAGE =
+  "https://images.pexels.com/photos/4315570/pexels-photo-4315570.jpeg?auto=compress&cs=tinysrgb&w=1800";
+
+const MECHANIC_ICONS = {
+  vidange: Droplet,
+  pneus: CircleDot,
+  freins: Disc,
+  diagnostic: Gauge,
+  moteur: Cog,
+  batterie: BatteryCharging,
+  clim: Snowflake,
+  suspension: Car,
+  refroidissement: Thermometer,
+  general: Settings2,
+  depannage: Truck,
+};
 
 const SERVICE_ICONS = {
   achat: Car,
@@ -112,16 +145,16 @@ export default function Home() {
             className="flex flex-wrap gap-4 mt-10"
           >
             <Link
-              to="/catalogue"
-              data-testid="hero-cta-catalogue"
+              to="/contact"
+              data-testid="hero-cta-appointment"
               className="group inline-flex items-center gap-3 px-7 py-4 bg-brand-gold text-black font-semibold hover:bg-brand-gold-light transition-colors"
             >
               {t.home.heroCta1}
               <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
             </Link>
             <Link
-              to="/contact"
-              data-testid="hero-cta-quote"
+              to="/catalogue"
+              data-testid="hero-cta-catalogue"
               className="inline-flex items-center gap-3 px-7 py-4 border border-white/20 hover:border-brand-gold hover:text-brand-gold transition-colors"
             >
               {t.home.heroCta2}
@@ -146,6 +179,125 @@ export default function Home() {
                 <p className="text-[10px] tracking-[0.25em] uppercase text-neutral-500 mt-2">{s.l}</p>
               </div>
             ))}
+          </motion.div>
+        </div>
+      </section>
+
+      {/* INTRO / PRÉSENTATION */}
+      <section className="py-28 bg-surface-900 border-t border-white/5" data-testid="home-intro-section">
+        <div className="mx-auto max-w-[1400px] px-6 md:px-10 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+          <motion.figure
+            initial={{ opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "-80px" }}
+            transition={{ duration: 0.8 }}
+            className="lg:col-span-6 relative aspect-[4/3] overflow-hidden border border-white/5 bg-surface-800"
+          >
+            <img src={INTRO_IMAGE} alt="JK Motors" loading="lazy" className="w-full h-full object-cover" />
+            <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent" />
+            <figcaption className="absolute bottom-0 left-0 right-0 p-6 text-[10px] tracking-[0.3em] uppercase text-brand-gold">
+              {t.home.intro.caption}
+            </figcaption>
+          </motion.figure>
+          <div className="lg:col-span-6">
+            <SectionHeader eyebrow={t.home.intro.eyebrow} title={t.home.intro.title} sub={t.home.intro.sub} />
+            <ul className="mt-8 space-y-3">
+              {t.home.intro.points.map((p) => (
+                <li key={p} className="flex items-start gap-3 text-neutral-300">
+                  <CheckCircle2 className="w-4 h-4 text-brand-gold mt-1 shrink-0" />
+                  <span>{p}</span>
+                </li>
+              ))}
+            </ul>
+            <Link
+              to="/a-propos"
+              data-testid="intro-cta-about"
+              className="inline-flex items-center gap-3 mt-10 text-xs tracking-[0.25em] uppercase text-brand-gold hover:gap-4 transition-all"
+            >
+              {t.home.intro.cta}
+              <ArrowRight className="w-4 h-4" />
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* MÉCANIQUE */}
+      <section className="py-28 bg-black border-t border-white/5 relative overflow-hidden" data-testid="home-mechanic-section">
+        <div className="absolute -top-40 -right-40 w-[600px] h-[600px] rounded-full bg-brand-gold/[0.04] blur-3xl pointer-events-none" />
+        <div className="mx-auto max-w-[1400px] px-6 md:px-10 relative">
+          <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-8 mb-14">
+            <SectionHeader eyebrow={t.home.mechanic.eyebrow} title={t.home.mechanic.title} sub={t.home.mechanic.sub} />
+            <Link
+              to="/contact"
+              data-testid="mechanic-cta-appointment"
+              className="hidden md:inline-flex items-center gap-3 text-xs tracking-[0.25em] uppercase text-brand-gold hover:gap-4 transition-all"
+            >
+              {t.home.mechanic.cta}
+              <ArrowRight className="w-4 h-4" />
+            </Link>
+          </div>
+
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-px bg-white/5 border border-white/5">
+            {t.home.mechanic.list.map((m, i) => {
+              const Icon = MECHANIC_ICONS[m.id];
+              return (
+                <motion.div
+                  key={m.id}
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, margin: "-60px" }}
+                  transition={{ duration: 0.5, delay: (i % 4) * 0.06 }}
+                  className="bg-surface-900 p-5 sm:p-7 md:p-8 group hover:bg-surface-800 transition-colors"
+                  data-testid={`mechanic-item-${m.id}`}
+                >
+                  <Icon className="w-6 h-6 sm:w-7 sm:h-7 text-brand-gold mb-4 sm:mb-5 group-hover:scale-110 transition-transform" strokeWidth={1.4} />
+                  <h3 className="font-serif text-lg sm:text-xl leading-tight">{m.t}</h3>
+                </motion.div>
+              );
+            })}
+            <Link
+              to="/contact"
+              data-testid="mechanic-grid-cta"
+              className="bg-brand-gold text-black p-5 sm:p-7 md:p-8 flex flex-col justify-between group hover:bg-brand-gold-light transition-colors"
+            >
+              <CalendarCheck className="w-7 h-7 mb-5" strokeWidth={1.4} />
+              <span className="font-serif text-lg sm:text-xl leading-tight inline-flex items-center gap-3">
+                {t.home.mechanic.cta}
+                <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
+              </span>
+            </Link>
+          </div>
+
+          {/* Mécanique à domicile */}
+          <motion.div
+            initial={{ opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "-80px" }}
+            transition={{ duration: 0.8 }}
+            className="mt-10 relative overflow-hidden border border-brand-gold/30 bg-surface-800 grid grid-cols-1 lg:grid-cols-12"
+            data-testid="mechanic-home-service"
+          >
+            <div className="lg:col-span-5 relative min-h-[260px]">
+              <img src={MECHANIC_IMAGE} alt="" loading="lazy" className="absolute inset-0 w-full h-full object-cover" />
+              <div className="absolute inset-0 bg-gradient-to-r from-transparent to-surface-800/90 hidden lg:block" />
+              <div className="absolute inset-0 bg-gradient-to-t from-surface-800 to-transparent lg:hidden" />
+            </div>
+            <div className="lg:col-span-7 p-8 md:p-12">
+              <p className="overline mb-4">{t.home.mechanic.home.badge}</p>
+              <div className="flex items-center gap-4 mb-4">
+                <House className="w-7 h-7 text-brand-gold shrink-0" strokeWidth={1.4} />
+                <h3 className="font-serif text-3xl sm:text-4xl tracking-tight leading-tight">{t.home.mechanic.home.t}</h3>
+              </div>
+              <p className="text-neutral-300 leading-relaxed max-w-xl">{t.home.mechanic.home.d}</p>
+              <Link
+                to="/contact"
+                data-testid="mechanic-home-cta"
+                className="inline-flex items-center gap-3 mt-8 px-7 py-4 border border-brand-gold/60 text-brand-gold hover:bg-brand-gold hover:text-black transition-colors"
+              >
+                {t.home.mechanic.home.cta}
+                <ArrowRight className="w-4 h-4" />
+              </Link>
+            </div>
           </motion.div>
         </div>
       </section>
