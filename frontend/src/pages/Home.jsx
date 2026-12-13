@@ -38,7 +38,7 @@ const BRIDGE_IMAGE =
 // Photo de présentation (sans visage) : peut être remplacée par une photo professionnelle de JK Motors
 // (déposer le fichier dans /public, ex. "/jk-motors-equipe.jpg", puis mettre ce chemin ici).
 const INTRO_IMAGE =
-  "https://images.pexels.com/photos/34337558/pexels-photo-34337558.jpeg?auto=compress&cs=tinysrgb&w=1800";
+  "https://images.pexels.com/photos/4756887/pexels-photo-4756887.jpeg?auto=compress&cs=tinysrgb&w=1800";
 const MECHANIC_IMAGE =
   "https://images.pexels.com/photos/4315570/pexels-photo-4315570.jpeg?auto=compress&cs=tinysrgb&w=1800";
 
