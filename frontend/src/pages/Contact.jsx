@@ -1,15 +1,17 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
-import { Phone, Mail, MessageCircle, MapPin, Clock, ArrowRight } from "lucide-react";
+import { Phone, Mail, MessageCircle, MapPin, Clock, ArrowRight, Send, Loader2, CheckCircle2 } from "lucide-react";
+import { api } from "@/lib/api";
 import { useI18n } from "@/i18n/I18nProvider";
 import { CONTACT } from "@/i18n/translations";
 import { SectionHeader } from "@/components/SectionHeader";
 
-const initial = { name: "", email: "", phone: "", vehicle: "", budget: "", message: "" };
+const initial = { name: "", email: "", phone: "", vehicle: "", budget: "", message: "", website: "" };
 
 export default function Contact() {
-  const { t } = useI18n();
+  const { t, lang } = useI18n();
   const [form, setForm] = useState(initial);
+  const [state, setState] = useState("idle"); // idle | sending | sent | error
 
   const update = (k) => (e) => setForm((f) => ({ ...f, [k]: e.target.value }));
 
@@ -27,6 +29,19 @@ export default function Contact() {
   };
 
   const subject = `Demande de devis — ${form.name || "JK Motors"}`;
+
+  const onSubmit = async (e) => {
+    e.preventDefault();
+    if (state === "sending") return;
+    setState("sending");
+    try {
+      await api("leads", { method: "POST", body: { ...form, source: "contact", lang } });
+      setState("sent");
+      setForm(initial);
+    } catch {
+      setState("error");
+    }
+  };
 
   const onEmail = (e) => {
     e.preventDefault();
@@ -59,7 +74,17 @@ export default function Contact() {
             <p className="overline mb-4">{t.contact.formTitle}</p>
             <h2 className="font-serif text-3xl sm:text-4xl tracking-tight leading-tight">{t.contact.formSub}</h2>
 
-            <form className="mt-10 grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-6" data-testid="contact-form">
+            {state === "sent" ? (
+              <div className="mt-10 border border-brand-gold/30 bg-surface-800 p-10" data-testid="contact-sent">
+                <CheckCircle2 className="w-9 h-9 text-brand-gold mb-5" strokeWidth={1.4} />
+                <p className="font-serif text-3xl tracking-tight">{t.contact.sentTitle}</p>
+                <p className="text-neutral-400 mt-3">{t.contact.sentSub}</p>
+                <button onClick={() => setState("idle")} className="mt-8 inline-flex items-center gap-3 px-6 py-3 border border-white/20 hover:border-brand-gold hover:text-brand-gold transition-colors">
+                  {t.contact.sendAnother}
+                </button>
+              </div>
+            ) : (
+            <form onSubmit={onSubmit} className="mt-10 grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-6" data-testid="contact-form">
               {[
                 { k: "name", label: t.contact.name, ph: t.contact.placeholderName, type: "text", req: true, full: false },
                 { k: "email", label: t.contact.email, ph: t.contact.placeholderEmail, type: "email", req: true, full: false },
@@ -94,31 +119,46 @@ export default function Contact() {
                 />
               </div>
 
-              <div className="md:col-span-2 flex flex-col sm:flex-row gap-3 pt-4">
+              <input type="text" tabIndex={-1} autoComplete="off" value={form.website} onChange={update("website")} className="hidden" aria-hidden="true" />
+
+              <div className="md:col-span-2 pt-4">
                 <button
                   type="submit"
-                  onClick={onEmail}
-                  data-testid="contact-submit-email"
-                  className="flex-1 inline-flex items-center justify-center gap-3 px-6 py-4 bg-brand-gold text-black font-semibold hover:bg-brand-gold-light transition-colors"
+                  disabled={state === "sending"}
+                  data-testid="contact-submit"
+                  className="w-full inline-flex items-center justify-center gap-3 px-6 py-4 bg-brand-gold text-black font-semibold hover:bg-brand-gold-light transition-colors disabled:opacity-60"
                 >
-                  <Mail className="w-4 h-4" />
-                  {t.common.sendByEmail}
+                  {state === "sending" ? <Loader2 className="w-4 h-4 animate-spin" /> : <Send className="w-4 h-4" />}
+                  {state === "sending" ? t.contact.sending : t.contact.send}
                 </button>
+                {state === "error" && <p className="text-sm text-red-400 mt-3" data-testid="contact-error">{t.contact.error}</p>}
+              </div>
+
+              <div className="md:col-span-2 flex flex-col sm:flex-row sm:items-center gap-3">
+                <span className="text-xs text-neutral-500">{t.contact.orDirect}</span>
                 <button
                   type="button"
                   onClick={onWhatsapp}
                   data-testid="contact-submit-whatsapp"
-                  className="flex-1 inline-flex items-center justify-center gap-3 px-6 py-4 bg-[#25D366] text-black font-semibold hover:bg-[#1da851] transition-colors"
+                  className="inline-flex items-center justify-center gap-2 px-4 py-2.5 border border-[#25D366]/50 text-[#25D366] text-sm hover:bg-[#25D366] hover:text-black transition-colors"
                 >
                   <MessageCircle className="w-4 h-4" />
                   {t.common.sendOnWhatsapp}
                 </button>
+                <button
+                  type="button"
+                  onClick={onEmail}
+                  data-testid="contact-submit-email"
+                  className="inline-flex items-center justify-center gap-2 px-4 py-2.5 border border-white/15 text-neutral-300 text-sm hover:border-brand-gold hover:text-brand-gold transition-colors"
+                >
+                  <Mail className="w-4 h-4" />
+                  {t.common.sendByEmail}
+                </button>
               </div>
 
-              <p className="md:col-span-2 text-xs text-neutral-500 leading-relaxed">
-                * Vos données ne sont pas stockées sur ce site. Le bouton « Envoyer par courriel » ouvre votre application de messagerie. Le bouton « WhatsApp » ouvre WhatsApp avec le contenu pré-rempli.
-              </p>
+              <p className="md:col-span-2 text-xs text-neutral-500 leading-relaxed">{t.contact.privacy}</p>
             </form>
+            )}
           </motion.div>
 
           {/* Side info */}

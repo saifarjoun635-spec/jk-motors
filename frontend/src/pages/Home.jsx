@@ -145,7 +145,7 @@ export default function Home() {
             className="flex flex-wrap gap-4 mt-10"
           >
             <Link
-              to="/contact"
+              to="/rendez-vous"
               data-testid="hero-cta-appointment"
               className="group inline-flex items-center gap-3 px-7 py-4 bg-brand-gold text-black font-semibold hover:bg-brand-gold-light transition-colors"
             >
@@ -228,7 +228,7 @@ export default function Home() {
           <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-8 mb-14">
             <SectionHeader eyebrow={t.home.mechanic.eyebrow} title={t.home.mechanic.title} sub={t.home.mechanic.sub} />
             <Link
-              to="/contact"
+              to="/rendez-vous"
               data-testid="mechanic-cta-appointment"
               className="hidden md:inline-flex items-center gap-3 text-xs tracking-[0.25em] uppercase text-brand-gold hover:gap-4 transition-all"
             >
@@ -250,13 +250,15 @@ export default function Home() {
                   className="bg-surface-900 p-5 sm:p-7 md:p-8 group hover:bg-surface-800 transition-colors"
                   data-testid={`mechanic-item-${m.id}`}
                 >
-                  <Icon className="w-6 h-6 sm:w-7 sm:h-7 text-brand-gold mb-4 sm:mb-5 group-hover:scale-110 transition-transform" strokeWidth={1.4} />
-                  <h3 className="font-serif text-lg sm:text-xl leading-tight">{m.t}</h3>
+                  <Link to={`/rendez-vous?service=${m.id}`} className="block h-full">
+                    <Icon className="w-6 h-6 sm:w-7 sm:h-7 text-brand-gold mb-4 sm:mb-5 group-hover:scale-110 transition-transform" strokeWidth={1.4} />
+                    <h3 className="font-serif text-lg sm:text-xl leading-tight group-hover:text-brand-gold transition-colors">{m.t}</h3>
+                  </Link>
                 </motion.div>
               );
             })}
             <Link
-              to="/contact"
+              to="/rendez-vous"
               data-testid="mechanic-grid-cta"
               className="bg-brand-gold text-black p-5 sm:p-7 md:p-8 flex flex-col justify-between group hover:bg-brand-gold-light transition-colors"
             >
@@ -290,7 +292,7 @@ export default function Home() {
               </div>
               <p className="text-neutral-300 leading-relaxed max-w-xl">{t.home.mechanic.home.d}</p>
               <Link
-                to="/contact"
+                to="/rendez-vous?lieu=domicile"
                 data-testid="mechanic-home-cta"
                 className="inline-flex items-center gap-3 mt-8 px-7 py-4 border border-brand-gold/60 text-brand-gold hover:bg-brand-gold hover:text-black transition-colors"
               >

@@ -28,6 +28,7 @@ export const Navbar = () => {
     { to: "/", label: t.nav.home, testid: "nav-link-home" },
     { to: "/catalogue", label: t.nav.catalogue, testid: "nav-link-catalogue" },
     { to: "/services", label: t.nav.services, testid: "nav-link-services" },
+    { to: "/rendez-vous", label: t.nav.booking, testid: "nav-link-booking" },
     { to: "/a-propos", label: t.nav.about, testid: "nav-link-about" },
     { to: "/journal", label: t.nav.blog, testid: "nav-link-blog" },
     { to: "/contact", label: t.nav.contact, testid: "nav-link-contact" },

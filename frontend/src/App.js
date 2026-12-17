@@ -1,4 +1,5 @@
 import "@/App.css";
+import { lazy, Suspense } from "react";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import { I18nProvider } from "@/i18n/I18nProvider";
 import Layout from "@/components/Layout";
@@ -10,6 +11,8 @@ import About from "@/pages/About";
 import Blog from "@/pages/Blog";
 import BlogPost from "@/pages/BlogPost";
 import Contact from "@/pages/Contact";
+import RendezVous from "@/pages/RendezVous";
+const AdminApp = lazy(() => import("@/admin/AdminApp"));
 
 function App() {
   return (
@@ -17,6 +20,7 @@ function App() {
       <I18nProvider>
         <BrowserRouter>
           <Routes>
+            <Route path="/admin/*" element={<Suspense fallback={<div className="min-h-screen bg-surface-900" />}><AdminApp /></Suspense>} />
             <Route element={<Layout />}>
               <Route path="/" element={<Home />} />
               <Route path="/catalogue" element={<Catalogue />} />
@@ -26,6 +30,7 @@ function App() {
               <Route path="/journal" element={<Blog />} />
               <Route path="/journal/:id" element={<BlogPost />} />
               <Route path="/contact" element={<Contact />} />
+              <Route path="/rendez-vous" element={<RendezVous />} />
               <Route path="*" element={<Home />} />
             </Route>
           </Routes>
