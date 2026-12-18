@@ -7,6 +7,7 @@ const { send, fail, httpError, readBody, clean, clientIp } = require("../_lib/ht
 const { signToken, verifyToken, readCookie, setSessionCookie, clearSessionCookie, requireAdmin } = require("../_lib/auth");
 
 const MAX_FAILS = 8; // par IP, sur 15 minutes
+const SETUP_EMAIL = "jongonga57@gmail.com"; // propriétaire de JK Motors
 
 async function tooManyAttempts(p, ip) {
   await p.query(`DELETE FROM login_attempts WHERE at < now() - interval '15 minutes'`);
@@ -47,6 +48,9 @@ module.exports = async (req, res) => {
       if (!needsSetup) throw httpError(403, "Un compte administrateur existe déjà.");
       const email = clean(b.email, 160)?.toLowerCase();
       if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) throw httpError(400, "Courriel invalide");
+      // Seul le courriel du propriétaire peut créer le premier compte.
+      const allowed = (process.env.ADMIN_SETUP_EMAIL || SETUP_EMAIL).toLowerCase();
+      if (email !== allowed) throw httpError(403, "Ce courriel n'est pas autorisé à créer le compte administrateur.");
       if (!validPassword(b.password)) throw httpError(400, "Le mot de passe doit contenir au moins 8 caractères.");
       const hash = await bcrypt.hash(b.password, 11);
       // ON CONFLICT + vérification du nombre : un seul premier compte possible.
